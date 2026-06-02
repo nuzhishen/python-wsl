@@ -17,6 +17,7 @@ class Settings(BaseSettings):
     access_token_expire_minutes: int = Field(default=15, ge=1)
     refresh_token_expire_days: int = Field(default=7, ge=1)
     user_cache_ttl_seconds: int = Field(default=300, ge=1)
+    password_hash_iterations: int = Field(default=390_000, ge=1)
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
